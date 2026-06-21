@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>足球串关 · 简明指南与访问提醒</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f2f4f6;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        /* ── hero 卡片 ── */
+        .hero-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e9edf2;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s;
+        }
+        .hero-card:hover {
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+        }
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+        }
+        .hero-sub {
+            font-size: 1.05rem;
+            color: #475569;
+            border-left: 4px solid #2563eb;
+            padding-left: 1.2rem;
+            max-width: 680px;
+        }
+        /* ── grid 分区卡片 ── */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        @media (min-width: 640px) {
+            .card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (min-width: 920px) {
+            .card-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        .info-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+            padding: 1.75rem 1.5rem;
+            transition: border-color 0.15s, box-shadow 0.2s;
+        }
+        .info-card:hover {
+            border-color: #b9c7da;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        }
+        .card-icon {
+            font-size: 1.8rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .card-heading {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0.35rem 0 0.5rem;
+            color: #0f172a;
+        }
+        .card-text {
+            font-size: 0.96rem;
+            color: #334155;
+        }
+        .card-text p {
+            margin-bottom: 0.5rem;
+        }
+        /* ── 自然链接段落 (特色卡片) ── */
+        .link-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #dee4ed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            padding: 1.75rem 1.5rem;
+            margin: 1.8rem 0;
+        }
+        .link-card p {
+            margin-bottom: 0.75rem;
+        }
+        .inline-link {
+            color: #2563eb;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.25);
+            transition: border-color 0.15s, color 0.15s;
+        }
+        .inline-link:hover {
+            color: #1d4ed8;
+            border-bottom-color: #2563eb;
+        }
+        /* ── 人群卡片 ── */
+        .audience-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.2rem 0 0.5rem;
+        }
+        .audience-tag {
+            background: #f1f5f9;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+        /* ── 提醒/faq 卡片 ── */
+        .reminder-box {
+            background: #fafbfc;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            padding: 1.6rem 1.8rem;
+            margin: 2rem 0 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+        .reminder-box h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+            color: #0f172a;
+        }
+        .reminder-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .reminder-box li {
+            padding: 0.4rem 0 0.4rem 1.2rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .reminder-box li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #475569;
+            font-weight: 700;
+            font-size: 1.2rem;
+            line-height: 1.2;
+        }
+        .faq-summary {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #d1d9e6;
+        }
+        .faq-summary dt {
+            font-weight: 500;
+            margin-top: 0.6rem;
+            color: #0f172a;
+        }
+        .faq-summary dd {
+            margin-left: 0.5rem;
+            font-size: 0.92rem;
+            color: #334155;
+            margin-bottom: 0.3rem;
+        }
+        /* ── 响应微调 ── */
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.7rem;
+            }
+            .hero-card, .info-card, .link-card, .reminder-box {
+                padding: 1.25rem 1rem;
+            }
+        }
+        .footnote {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 主视觉 hero 卡片 -->
+    <div class="hero-card">
+        <h1 class="hero-title">足球串关 · 简明指南</h1>
+        <div class="hero-sub">
+            以组合赔率提升观赛参与感，同时理解每场比赛的独立风险。本文从基础结构出发，帮助你在浏览前建立清晰的认知框架。
+        </div>
+    </div>
+
+    <!-- 用途卡片 × 3 列 (grid) -->
+    <div class="card-grid">
+        <div class="info-card">
+            <span class="card-icon">📊</span>
+            <h2 class="card-heading">组合逻辑</h2>
+            <div class="card-text">
+                <p>将多场足球赛事的结果串联为一注，每场选择都必须正确才能获得对应奖金。场次越多，潜在回报倍数越高，但容错空间也越小。</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <span class="card-icon">⚖️</span>
+            <h2 class="card-heading">风险认知</h2>
+            <div class="card-text">
+                <p>串关的核心是「全对才有奖」，因此每一场都值得严肃对待。建议先熟悉单场判断，再逐步尝试小串组合。</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <span class="card-icon">🧭</span>
+            <h2 class="card-heading">查阅指引</h2>
+            <div class="card-text">
+                <p>不同平台对串关规则、赔付上限、取消赛事处理方式有细微差异。开始前仔细阅读页面下方的条款说明是必要步骤。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 自然链接段落 + 适合人群 -->
+    <div class="link-card">
+        <p>如果你打算尝试将多场比赛组合起来，建议先从 <a href="https://ssl-parlay.com" class="inline-link">足球串关</a> 的基础结构入手。理解赔率相乘的计算方式、以及哪些赛事可以混合搭配，能帮助你更理性地规划每一注。</p>
+        <p>对于刚接触串关的用户，可以优先关注2-3场的低串关数，一方面降低难度，另一方面也便于复盘判断过程。</p>
+        <div>
+            <span style="font-weight: 600; font-size: 0.95rem; display: block; margin-top: 1rem;">常见使用人群</span>
+            <div class="audience-grid">
+                <span class="audience-tag">⚽ 足球迷</span>
+                <span class="audience-tag">📈 追求赔率优化者</span>
+                <span class="audience-tag">🧠 分析型玩家</span>
+                <span class="audience-tag">🔁 小串过渡用户</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 访问提醒 + FAQ 摘要 (提醒卡片) -->
+    <div class="reminder-box">
+        <h3>📌 访问前提醒</h3>
+        <ul>
+            <li>确认你所在的地区法律是否允许参与此类活动，请自行判断。</li>
+            <li>串关组合一旦确认提交，通常无法更改场次，提交前请核对每一场选择。</li>
+            <li>部分平台设有最高赔付上限，大串关时尤其值得留意。</li>
+            <li>保持记录习惯：保留每注的详情截图，方便后续核对与学习。</li>
+        </ul>
+        <div class="faq-summary">
+            <dl>
+                <dt>Q：串关场次越多一定越好吗？</dt>
+                <dd>并非如此。场次增加会成倍放大失败概率，建议根据自身判断力选择合理串数，2-4场是比较常见的范围。</dd>
+                <dt>Q：如果其中一场取消怎么办？</dt>
+                <dd>多数平台会将取消场次的赔率视为1（即不计算该场），串关仍有效，但奖金会相应减少。具体以平台规则为准。</dd>
+                <dt>Q：可以混合不同联赛吗？</dt>
+                <dd>通常可以，但要注意开赛时间跨度，串关需要等待所有场次结束才能结算。</dd>
+            </dl>
+        </div>
+    </div>
+
+    <!-- 结尾自然嵌入链接的文字段落 (避免重复) -->
+    <div style="background: #ffffff; border-radius: 20px; border: 1px solid #e2e8f0; padding: 1.5rem; margin-top: 1rem;">
+        <p style="font-size: 0.96rem; color: #1e293b;">
+            无论你是刚开始了解组合玩法，还是已经有了一段时间的观察，都值得花一点时间翻看 <a href="https://ssl-parlay.com" class="inline-link">足球串关</a> 的常见规则与案例说明。 
+            掌握基础逻辑后，你可以更自信地规划每一注的构成，也更容易从结果中提取有价值的判断反馈。
+        </p>
+    </div>
+
+    <div class="footnote">
+        基于公开信息整理 · 内容仅供学习参考
+    </div>
+</div>
+</body>
+</html>
